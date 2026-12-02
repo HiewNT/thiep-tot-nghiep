@@ -389,5 +389,8 @@ h2 { margin: 0 0 1.2rem; font-size: clamp(2rem, 4.5vw, 3.8rem); }
 .wishes .button { justify-self: start; margin-top: .45rem; cursor: pointer; font: inherit; font-weight: 650; }
 #wish-status:empty { display: none; }
 
-.calendar-option { margin-top: .8rem; font-size: .875rem; }
-.calendar-option a { color: var(--accent); text-underline-offset: .2em; }
+
+.rsvp-button { cursor: pointer; background: transparent; font: inherit; font-weight: 650; }
+.rsvp-button[aria-pressed="true"] { background: #f6d9e2; }
+.rsvp-status { margin-top: .8rem; color: var(--accent); font-size: .875rem; }
+.rsvp-status:empty { display: none; }

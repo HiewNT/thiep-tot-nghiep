@@ -6,7 +6,7 @@
   <meta name="description" content="Mời bạn dự lễ tốt nghiệp của Thanh Thảo vào ngày 08/12/2026 tại Nhà hát Hòa Bình.">
   <title>Thiệp mời tốt nghiệp · Thanh Thảo</title>
   <link rel="stylesheet" href="style.css">
-  <script src="invite.js" defer></script>
+  <script src="invite.js?v=3" defer></script>
 </head>
 <body>
   <section class="opening" id="opening" hidden aria-labelledby="opening-title">
@@ -37,9 +37,9 @@
         </div>
         <div class="actions">
           <a class="button primary" href="https://www.google.com/maps/search/?api=1&amp;query=Nh%C3%A0+h%C3%A1t+H%C3%B2a+B%C3%ACnh+240+%C4%90%C6%B0%E1%BB%9Dng+3%2F2+H%E1%BB%93+Ch%C3%AD+Minh">Xem đường đi</a>
-          <a class="button" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;dates=20261208T021500Z%2F20261208T031500Z&amp;stz=Asia%2FHo_Chi_Minh&amp;etz=Asia%2FHo_Chi_Minh&amp;text=L%E1%BB%85%20t%E1%BB%91t%20nghi%E1%BB%87p%20c%E1%BB%A7a%20Thanh%20Th%E1%BA%A3o&amp;location=Nh%C3%A0%20h%C3%A1t%20H%C3%B2a%20B%C3%ACnh%2C%20240%20%C4%90%C6%B0%E1%BB%9Dng%203%2F2%2C%20P.%20H%C3%B2a%20H%C6%B0ng%2C%20TP.%20H%E1%BB%93%20Ch%C3%AD%20Minh">Thêm vào Google Calendar</a>
+          <button class="button rsvp-button" id="rsvp-button" type="button" aria-pressed="false" hidden>Mình có thể tham gia</button>
         </div>
-        <p class="calendar-option"><a href="le-tot-nghiep.ics?v=2" download="le-tot-nghiep.ics">Tải tệp lịch (.ics)</a></p>
+        <p class="rsvp-status" id="rsvp-status" role="status"></p>
       </div>
       <figure class="portrait">
         <img src="assets/thanh-thao.jpg" width="1706" height="2560" alt="Thanh Thảo đội mũ tốt nghiệp và ôm bó hoa hồng trắng">

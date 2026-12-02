@@ -106,3 +106,37 @@ wishForm.addEventListener("submit", async (event) => {
     wishStatus.textContent = "Sao chép lời chúc bên dưới để gửi cho Thanh Thảo.";
   }
 });
+
+const rsvpButton = document.querySelector("#rsvp-button");
+const rsvpStatus = document.querySelector("#rsvp-status");
+const rsvpKey = "thanh-thao-graduation-2026-attending";
+let attending = false;
+let rsvpCanPersist = true;
+
+try {
+  attending = localStorage.getItem(rsvpKey) === "true";
+} catch {
+  rsvpCanPersist = false;
+}
+
+function renderRsvp() {
+  rsvpButton.setAttribute("aria-pressed", String(attending));
+  rsvpStatus.textContent = attending
+    ? rsvpCanPersist
+      ? "Bạn đã đánh dấu tham gia trên thiết bị này."
+      : "Bạn đã đánh dấu tham gia cho lần xem này."
+    : "";
+}
+
+renderRsvp();
+rsvpButton.hidden = false;
+rsvpButton.addEventListener("click", () => {
+  attending = !attending;
+  try {
+    localStorage.setItem(rsvpKey, String(attending));
+    rsvpCanPersist = true;
+  } catch {
+    rsvpCanPersist = false;
+  }
+  renderRsvp();
+});
