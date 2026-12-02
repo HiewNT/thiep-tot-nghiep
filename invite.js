@@ -34,7 +34,7 @@ if (!reducedMotion.matches && "IntersectionObserver" in window) {
     }
   }, { threshold: 0.12 });
 
-  document.querySelectorAll(".keepsake .letter, .keepsake .card").forEach((element) => {
+  document.querySelectorAll(".keepsake .letter, .keepsake .card, .wishes-paper").forEach((element) => {
     observer.observe(element);
   });
 }
@@ -54,16 +54,12 @@ function mountPetals() {
     petal.style.setProperty("--drift", `${-48 + Math.random() * 96}px`);
     petal.style.setProperty("--delay", `${-Math.random() * 15}s`);
     petal.style.setProperty("--duration", `${10 + Math.random() * 7}s`);
+    petal.style.setProperty("--spin", `${index % 2 ? 390 : -320}deg`);
     layer.append(petal);
   }
 
   document.body.append(layer);
-  const toggle = document.querySelector("#petal-toggle");
-  toggle.hidden = false;
-  toggle.addEventListener("click", () => {
-    layer.hidden = !layer.hidden;
-    toggle.textContent = layer.hidden ? "Tiếp tục hoa rơi" : "Tạm dừng hoa";
-  });
+
 }
 const wishForm = document.querySelector("#wish-form");
 const wishStatus = document.querySelector("#wish-status");
@@ -109,3 +105,22 @@ wishForm.addEventListener("submit", async (event) => {
 });
 
 mountPetals();
+
+const photoViewer = document.querySelector("#photo-viewer");
+const viewerImage = document.querySelector("#viewer-image");
+
+if (typeof photoViewer.showModal === "function") {
+  document.querySelectorAll(".image-preview").forEach((link) => {
+    link.addEventListener("click", (event) => {
+      if (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      viewerImage.alt = link.querySelector("img").alt;
+      viewerImage.src = link.href;
+      photoViewer.showModal();
+    });
+  });
+
+  photoViewer.addEventListener("click", (event) => {
+    if (event.target === photoViewer) photoViewer.close();
+  });
+}

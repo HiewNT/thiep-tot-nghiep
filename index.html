@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Mời bạn dự lễ tốt nghiệp của Thanh Thảo vào ngày 08/12/2026 tại Nhà hát Hòa Bình.">
   <title>Thiệp mời tốt nghiệp · Thanh Thảo</title>
-  <link rel="stylesheet" href="style.css?v=4">
-  <script src="invite.js?v=4" defer></script>
+  <link rel="stylesheet" href="style.css?v=5">
+  <script src="invite.js?v=5" defer></script>
 </head>
 <body>
   <section class="opening" id="opening" hidden aria-labelledby="opening-title">
@@ -40,7 +40,9 @@
         </div>
       </div>
       <figure class="portrait">
+        <a class="image-preview" href="assets/thanh-thao.jpg" aria-label="Xem ảnh chân dung Thanh Thảo">
         <img src="assets/thanh-thao.jpg" width="1706" height="2560" alt="Thanh Thảo đội mũ tốt nghiệp và ôm bó hoa hồng trắng">
+        </a>
       </figure>
     </section>
     <section class="keepsake" id="thiep" aria-labelledby="message">
@@ -50,7 +52,7 @@
         <p>Sẽ thật tuyệt nếu trong bức hình thanh xuân của mình có mặt của mọi người. Sự góp mặt của mọi người là niềm hạnh phúc của mình.</p>
         <p class="signature">Thanh Thảo</p>
       </div>
-      <a class="card" href="assets/thiep-ro-net.png" aria-label="Mở ảnh thiệp mời kích thước đầy đủ">
+      <a class="card image-preview" href="assets/thiep-ro-net.png" aria-label="Mở ảnh thiệp mời kích thước đầy đủ">
         <img src="assets/thiep-ro-net.png" width="941" height="1672" loading="lazy" alt="Thiệp nền nơ hồng có chân dung tốt nghiệp của Thanh Thảo, ngày 08/12/2026">
       </a>
     </section>
@@ -72,6 +74,11 @@
     </section>
   </main>
   </div>
-  <button class="petal-toggle" id="petal-toggle" type="button" hidden>Tạm dừng hoa</button>
+  <dialog class="photo-viewer" id="photo-viewer" aria-label="Xem ảnh">
+    <form method="dialog">
+      <button type="submit" class="photo-close" autofocus>Đóng ảnh</button>
+    </form>
+    <img id="viewer-image" alt="">
+  </dialog>
 </body>
 </html>
