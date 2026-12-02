@@ -307,3 +307,59 @@ h2 { margin: 0 0 1.2rem; font-size: clamp(2rem, 4.5vw, 3.8rem); }
 @media (prefers-reduced-motion: reduce) {
   .is-opening .cover-copy { animation: none; }
 }
+
+/* Petals and foil lettering */
+.cover-copy h2 { color: #ffe1aa; }
+.invite h1 { color: #802c48; }
+.letter h2 { color: #ffdfa6; }
+
+@supports (background-clip: text) {
+  .cover-copy h2,
+  .letter h2 {
+    background: linear-gradient(110deg, #fff4d8 10%, #edacbd 45%, #ffe3a7 75%, #fff3e0 95%);
+    background-clip: text;
+    color: transparent;
+  }
+
+  .invite h1 {
+    background: linear-gradient(110deg, #62243d 12%, #a94464 50%, #945627 87%);
+    background-clip: text;
+    color: transparent;
+  }
+}
+
+.petal-layer {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.petal {
+  position: absolute;
+  top: -2rem;
+  left: var(--x);
+  width: var(--size);
+  height: calc(var(--size) * .68);
+  border-radius: 75% 25% 66% 34% / 67% 45% 55% 33%;
+  background: radial-gradient(ellipse at 30% 22%, #fff0e2, #ef9ab6 62%, #b95777);
+  box-shadow: inset 0 1px #fff7ee80;
+  opacity: 0;
+  animation: petal-fall var(--duration) var(--delay) linear both;
+}
+
+@keyframes petal-fall {
+  12% { opacity: .75; }
+  46% { transform: translate3d(2rem, 48vh, 0) rotate(145deg) rotateY(52deg); }
+  80% { opacity: .6; }
+  to { transform: translate3d(var(--drift), 104vh, 0) rotate(300deg) rotateY(150deg); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .petal-layer { display: none; }
+}
+
+@media (forced-colors: active) {
+  .cover-copy h2, .invite h1, .letter h2 { color: CanvasText; background: none; }
+}
