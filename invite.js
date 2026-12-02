@@ -7,7 +7,6 @@ const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 if (!window.location.hash) {
   opening.hidden = false;
   invitation.hidden = true;
-  scatterPetals();
 }
 
 function revealInvitation() {
@@ -15,7 +14,6 @@ function revealInvitation() {
   invitation.hidden = false;
   window.scrollTo(0, 0);
   heading.focus({ preventScroll: true });
-  scatterPetals();
 }
 
 viewInvitation.addEventListener("click", () => {
@@ -32,7 +30,6 @@ if (!reducedMotion.matches && "IntersectionObserver" in window) {
     for (const entry of entries) {
       if (!entry.isIntersecting) continue;
       entry.target.classList.add("has-entered");
-      if (entry.target.matches(".card")) scatterPetals();
       observer.unobserve(entry.target);
     }
   }, { threshold: 0.12 });
@@ -42,9 +39,8 @@ if (!reducedMotion.matches && "IntersectionObserver" in window) {
   });
 }
 
-function scatterPetals() {
+function mountPetals() {
   if (reducedMotion.matches) return;
-  document.querySelector(".petal-layer")?.remove();
 
   const layer = document.createElement("div");
   layer.className = "petal-layer";
@@ -56,13 +52,18 @@ function scatterPetals() {
     petal.style.setProperty("--x", `${(index + Math.random()) / 13 * 100}%`);
     petal.style.setProperty("--size", `${7 + Math.random() * 9}px`);
     petal.style.setProperty("--drift", `${-48 + Math.random() * 96}px`);
-    petal.style.setProperty("--delay", `${Math.random() * .65}s`);
-    petal.style.setProperty("--duration", `${3.2 + Math.random() * 1.05}s`);
+    petal.style.setProperty("--delay", `${-Math.random() * 15}s`);
+    petal.style.setProperty("--duration", `${10 + Math.random() * 7}s`);
     layer.append(petal);
   }
 
   document.body.append(layer);
-  window.setTimeout(() => layer.remove(), 4950);
+  const toggle = document.querySelector("#petal-toggle");
+  toggle.hidden = false;
+  toggle.addEventListener("click", () => {
+    layer.hidden = !layer.hidden;
+    toggle.textContent = layer.hidden ? "Tiếp tục hoa rơi" : "Tạm dừng hoa";
+  });
 }
 const wishForm = document.querySelector("#wish-form");
 const wishStatus = document.querySelector("#wish-status");
@@ -107,36 +108,4 @@ wishForm.addEventListener("submit", async (event) => {
   }
 });
 
-const rsvpButton = document.querySelector("#rsvp-button");
-const rsvpStatus = document.querySelector("#rsvp-status");
-const rsvpKey = "thanh-thao-graduation-2026-attending";
-let attending = false;
-let rsvpCanPersist = true;
-
-try {
-  attending = localStorage.getItem(rsvpKey) === "true";
-} catch {
-  rsvpCanPersist = false;
-}
-
-function renderRsvp() {
-  rsvpButton.setAttribute("aria-pressed", String(attending));
-  rsvpStatus.textContent = attending
-    ? rsvpCanPersist
-      ? "Bạn đã đánh dấu tham gia trên thiết bị này."
-      : "Bạn đã đánh dấu tham gia cho lần xem này."
-    : "";
-}
-
-renderRsvp();
-rsvpButton.hidden = false;
-rsvpButton.addEventListener("click", () => {
-  attending = !attending;
-  try {
-    localStorage.setItem(rsvpKey, String(attending));
-    rsvpCanPersist = true;
-  } catch {
-    rsvpCanPersist = false;
-  }
-  renderRsvp();
-});
+mountPetals();
