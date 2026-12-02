@@ -55,6 +55,22 @@
         <img src="assets/thiep-ro-net.png" width="941" height="1672" loading="lazy" alt="Thiệp nền nơ hồng có chân dung tốt nghiệp của Thanh Thảo, ngày 08/12/2026">
       </a>
     </section>
+    <section class="wishes" aria-labelledby="wishes-title">
+      <div class="wishes-paper">
+        <div class="ornament" aria-hidden="true">✦</div>
+        <h2 id="wishes-title">Gửi lời chúc</h2>
+        <form id="wish-form" hidden>
+          <label for="wish-name">Tên của bạn</label>
+          <input id="wish-name" name="guest" autocomplete="name" maxlength="80" required>
+          <label for="wish-message">Lời chúc dành cho Thanh Thảo</label>
+          <textarea id="wish-message" name="message" rows="4" maxlength="600" required></textarea>
+          <button class="button primary" type="submit">Chia sẻ lời chúc</button>
+          <p id="wish-status" role="status"></p>
+          <textarea id="wish-copy" aria-label="Lời chúc đã soạn" rows="4" readonly hidden></textarea>
+        </form>
+        <noscript>Bật JavaScript để soạn và chia sẻ lời chúc.</noscript>
+      </div>
+    </section>
   </main>
   </div>
 </body>

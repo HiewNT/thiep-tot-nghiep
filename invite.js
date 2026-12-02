@@ -64,3 +64,45 @@ function scatterPetals() {
   document.body.append(layer);
   window.setTimeout(() => layer.remove(), 4950);
 }
+const wishForm = document.querySelector("#wish-form");
+const wishStatus = document.querySelector("#wish-status");
+const wishCopy = document.querySelector("#wish-copy");
+
+wishForm.hidden = false;
+wishForm.addEventListener("input", () => {
+  wishStatus.textContent = "";
+  wishCopy.hidden = true;
+});
+
+wishForm.addEventListener("submit", async (event) => {
+  event.preventDefault();
+  const fields = new FormData(wishForm);
+  const name = fields.get("guest").trim();
+  const message = fields.get("message").trim();
+
+  if (!name || !message) {
+    wishStatus.textContent = "Bạn điền tên và lời chúc trước nhé.";
+    return;
+  }
+
+  const wish = `Gửi Thanh Thảo,\n\n${message}\n\n${name}`;
+  if (navigator.share) {
+    try {
+      await navigator.share({ title: "Lời chúc tốt nghiệp cho Thanh Thảo", text: wish });
+      return;
+    } catch (error) {
+      if (error.name === "AbortError") return;
+    }
+  }
+
+  try {
+    await navigator.clipboard.writeText(wish);
+    wishStatus.textContent = "Đã sao chép. Bạn có thể dán lời chúc vào tin nhắn cho Thanh Thảo.";
+  } catch {
+    wishCopy.value = wish;
+    wishCopy.hidden = false;
+    wishCopy.focus();
+    wishCopy.select();
+    wishStatus.textContent = "Sao chép lời chúc bên dưới để gửi cho Thanh Thảo.";
+  }
+});
